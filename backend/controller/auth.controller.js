@@ -111,11 +111,11 @@ export const login = async (req, res) => {
       },
     });
   } catch (error) {
+    console.error("Error occurred while login user:", error);
     res.status(500).json({
       success: false,
       message: error.message,
     });
-    console.log("Error occurred while login user:", error);
   }
 };
 

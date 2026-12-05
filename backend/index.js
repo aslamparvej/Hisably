@@ -4,6 +4,8 @@ import express from "express";
 
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
+import productRoutes from "./routes/product.routes.js";
+import storeRoutes from "./routes/store.routes.js";
 
 dotenv.config();
 const app = express();
@@ -43,6 +45,12 @@ app.get("/", (req, res) => {
 
 // Auth Routes
 app.use("/api/auth", authRoutes);
+
+// Product Routes
+app.use("/api/product", productRoutes);
+
+// Store Routes
+app.use("/api/store", storeRoutes);
 
 // Handle error for unsupported routes
 app.use((req, res, next) => {
