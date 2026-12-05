@@ -37,8 +37,10 @@ const storeSchema = new mongoose.Schema(
     businessType: {
       type: String,
       enum: [
+        "retail",
         "grocery",
         "clothing",
+        "supermarket",
         "electronics",
         "pharmacy",
         "restaurant",
@@ -52,6 +54,18 @@ const storeSchema = new mongoose.Schema(
       type: String,
       enum: ["active", "inactive", "suspended"],
       default: "active",
+    },
+
+    gst: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    logo: {
+      type: String,
+      trim: true,
+      default: "",
     },
   },
   { timestamps: true },
