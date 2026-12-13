@@ -28,12 +28,7 @@ const categorySchemma = new mongoose.Schema(
       default: "",
     },
 
-    image: {
-      type: String,
-      default: "",
-    },
-
-    parentCategoryId: {
+    parentCategory: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Category",
       default: null,
@@ -47,6 +42,11 @@ const categorySchemma = new mongoose.Schema(
     sortOrder: {
       type: Number,
       default: 0,
+    },
+
+    color: {
+      type: String,
+      default: "",
     },
   },
   { timestamps: true },
